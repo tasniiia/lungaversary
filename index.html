@@ -115,17 +115,6 @@ section[id]{scroll-margin-top:68px}
 .jump a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--on-dark);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
 .jump a.active{color:var(--linen);font-style:italic;border-bottom-color:var(--gold-light)}
 .jump .top{color:var(--gold-light);font-style:italic}
-/* Donor counter */
-.tally{margin-top:22px;padding-top:20px;border-top:1px dashed var(--forest-line);display:flex;flex-direction:column;gap:14px}
-.tally-row{display:flex;align-items:baseline;gap:14px}
-.tally-n{font-style:italic;font-size:44px;line-height:1;color:var(--gold-light);font-variant-numeric:tabular-nums;min-width:1ch;transition:transform .4s ease}
-.tally-n.bump{transform:scale(1.15)}
-.tally-t{font-size:14px;line-height:1.5;color:var(--on-dark)}
-.tally-t[hidden],.tally-n[hidden]{display:none}
-.btn-check{border:1px dashed var(--gold-light);color:var(--linen);background:transparent}
-.btn-check:hover{background:#24432F}
-.btn-check[aria-pressed="true"]{border-style:solid;background:#24432F;color:var(--gold-light);cursor:default}
-@media (prefers-reduced-motion:reduce){.tally-n{transition:none}.tally-n.bump{transform:none}}
 
 /* Story */
 .story{padding:8px 0 40px}
@@ -285,6 +274,7 @@ section[id]{scroll-margin-top:68px}
 .ros .t{display:block;font-size:17px}
 .ros .s{display:block;font-size:13px;color:#C9D2C1;line-height:1.5}
 .ros a{color:var(--gold-light)}
+.ros-music{margin:18px 0 0;text-align:center;font-size:13px;font-style:italic;color:#C9D2C1}
 
 /* Menu */
 .table{background:var(--tint);padding:48px 0 44px}
@@ -314,27 +304,17 @@ section[id]{scroll-margin-top:68px}
 .btn-light:hover{background:var(--paper)}
 .btn-line{border:1px solid var(--gold-light);color:var(--linen);background:transparent}
 .btn-line:hover{background:#24432F}
+/* Other places to register: quiet rows under the main button */
+.also-label{margin:22px 0 0;font-size:13px;color:var(--on-dark)}
+.also{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--forest-line)}
+.also a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 2px;border-bottom:1px solid var(--forest-line);color:var(--linen);text-decoration:none}
+.also a:hover .also-name,.also a:focus-visible .also-name{text-decoration:underline;text-underline-offset:3px}
+.also-k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.also-name{display:block;margin-top:3px;font-size:15px;font-style:italic}
+.also-arrow{flex:none;color:var(--gold-light)}
 .btn-dark{border:1px solid var(--btn-dark-border);background:var(--forest);color:var(--linen);width:100%}
 .btn-dark:hover{background:#24432F}
 .btn-dark[disabled]{opacity:.6;cursor:wait}
-
-/* Note */
-.note{padding:52px 0 40px}
-.note .intro{margin-top:6px;font-size:14px;color:var(--sub);text-align:center}
-.note h2{font-size:30px}
-form{margin-top:26px;display:flex;flex-direction:column;gap:16px}
-label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
-textarea,input[type=text]{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--text)}
-textarea{color:var(--print-ink);line-height:32px;padding:6px 16px;border:1px solid var(--rule);border-radius:0;background:var(--paper) repeating-linear-gradient(var(--paper) 0 31px,#E8E1CF 31px 32px);background-attachment:local;resize:vertical;min-height:204px}
-input[type=text]{min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--text);border-radius:0;background:transparent}
-textarea:focus,input[type=text]:focus{outline:2px solid var(--gold);outline-offset:2px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-msg{font-size:14px;color:var(--error);min-height:0}
-.thanks{margin-top:26px;padding:28px 20px;border:1px solid var(--rule);text-align:center}
-.thanks b{display:block;font-weight:400;font-style:italic;font-size:28px;line-height:1.2;color:var(--heading)}
-.thanks p{margin-top:6px;font-size:14px;color:var(--sub)}
-.thanks button{margin-top:14px;background:none;border:0;font:inherit;font-size:14px;color:var(--label);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
-
 footer{padding-top:20px;padding-bottom:56px;text-align:center}
 footer .rule{border-top:1px solid var(--rule);padding-top:20px}
 footer b{display:block;font-weight:400;font-style:italic;font-size:24px;line-height:1.2;color:var(--heading)}
@@ -352,7 +332,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     <a href="#evening">Tonight’s agenda</a>
     <a href="#table">At the table</a>
     <a href="#give">Pass it on</a>
-    <a href="#note">Write Sheuli a note</a>
   </div>
 </nav>
 
@@ -379,7 +358,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <li><a href="#evening"><span class="num">2</span><span><span class="t">Tonight’s agenda</span><span class="s">4:00 – 7:00 pm</span></span><span class="arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#table"><span class="num">3</span><span><span class="t">At the table</span><span class="s">menu &amp; mocktails</span></span><span class="arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#give"><span class="num">4</span><span><span class="t">Pass it on</span><span class="s">become an organ donor</span></span><span class="arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#note"><span class="num">5</span><span><span class="t">Write Sheuli a note</span><span class="s">for her keepsake</span></span><span class="arrow" aria-hidden="true">↓</span></a></li>
     </ol>
   </nav>
 
@@ -390,23 +368,23 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <div class="chapter">
         <div class="eyebrow">2012 · The diagnosis</div>
         <h3>Short of breath</h3>
-        <p>In 2012, my mom went in for a routine doctor’s appointment. Her doctor noticed that just walking across the room made her oxygen levels drop far lower than they should have.</p>
-        <p>Months of tests and biopsies followed, and with them three diagnoses. Sjögren’s syndrome, an autoimmune disease, had turned her immune system against her own body. Pulmonary fibrosis was slowly scarring her lungs, and pulmonary hypertension was forcing her heart to work harder to pump blood through them. Her lungs simply couldn’t get enough oxygen into her body anymore. Medication could ease her symptoms, but only new lungs could change the ending.</p>
-        <p>Along the way, she found her people. She joined a number of support groups for others facing the same diagnosis and met many incredible human beings, a few of whom are here tonight.</p>
+        <p>In 2012, at a routine appointment, her doctor noticed that just walking across the room made my mom’s oxygen drop far lower than it should.</p>
+        <p>Months of tests brought three diagnoses: Sjögren’s syndrome, an autoimmune disease; pulmonary fibrosis, which was scarring her lungs; and pulmonary hypertension, which was straining her heart. Medication could ease her symptoms, but only new lungs could change the ending.</p>
+        <p>Along the way, she found her people in support groups, a few of whom are here tonight.</p>
       </div>
 
       <div class="chapter">
         <div class="eyebrow">2013 – 2016 · The wait</div>
         <h3>The long road to UCLA</h3>
-        <p>Month by month, her condition worsened. Oregon had no lung transplant program, so she went through months of testing to join the list at the University of Washington. But my dad’s work kept him moving from state to state, and with that much uncertainty, we couldn’t plan for a transplant at UW. She stepped off the list.</p>
-        <p>A year later, sicker than before, she went back. This time UW turned her away, saying she was too high-risk. Her pulmonology team refused to accept that and pointed her to UCLA, where her condition put her straight at the top of the list.</p>
+        <p>Month by month, she got worse. Oregon had no lung transplant program, so she joined the list at the University of Washington. But my dad’s work kept us moving from state to state, and she had to step off the list.</p>
+        <p>A year later, sicker than before, she went back. This time UW said she was too high-risk. Her pulmonology team refused to accept that and sent her to UCLA, where she went straight to the top of the list.</p>
         <p class="pull"><span class="nw">They told her no one would take her.</span><br><span class="big">UCLA did.</span></p>
       </div>
 
       <div class="chapter">
         <div class="eyebrow">2016 · The call</div>
         <h3 class="nowrap">The moment we’d been waiting for</h3>
-        <p>About a month later, the phone rang at four in the morning. Our bags were already packed. My mom flew to Los Angeles by air ambulance, I caught the first flight out, and my dad drove down from Sacramento, where he was working, to meet us there.</p>
+        <p>About a month later, the phone rang at 4 a.m. Our bags were already packed. My mom flew to LA by air ambulance, I caught the first flight out, and my dad drove down from Sacramento.</p>
         <figure class="bleed air-wide"><img src="images/life-flight-640.webp" alt="The Cal-Ore Life Flight air ambulance on the tarmac, its pilot walking beside it" loading="lazy" decoding="async"></figure>
         <div class="air-window">
           <p class="air-cap">The air ambulance that flew her to LA<span>plus her view of<br>our goodbye on the tarmac</span></p>
@@ -430,7 +408,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <div class="chapter">
         <div class="eyebrow">2016 · The surgery</div>
         <h3>The longest night</h3>
-        <p>The surgery ran through the night, and neither of us slept. Our phones never stopped buzzing with calls and texts from everyone who loves her, sending strength, prayers and positivity, asking for updates and offering whatever help they could.</p>
+        <p>The surgery ran through the night, and neither of us slept. Our phones never stopped buzzing with love, prayers and offers of help from everyone who loves her.</p>
         <p>We had no idea whether she would make it out. <em>Spoiler: she did.</em></p>
         <figure class="bleed">
           <img src="images/icu-640.webp" srcset="images/icu-640.webp 640w, images/icu-1200.webp 1200w" sizes="(min-width:560px) 512px, 100vw" alt="Sheuli resting in an ICU bed after surgery, surrounded by monitors and IV lines" style="height:420px" loading="lazy" decoding="async">
@@ -446,9 +424,9 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <div class="chapter" style="margin-top:44px">
         <div class="eyebrow">2016 – 2017 · The recovery</div>
         <h3>Learning to breathe again</h3>
-        <p>After three weeks in the ICU, she moved into Tiverton House, UCLA’s hotel for patients and their families. We were supposed to stay three months. She recovered so well that we went home after two.</p>
-        <p>We were never alone. My mom’s three siblings, two of my cousins, my dad’s brother and other relatives came to see her, and so did a few of my dad’s closest friends. My Nanu, my mom’s mom, even stayed with us for about a month to help with her recovery.</p>
-        <p>We lost Nanu in 2022, but we will always be grateful that she got to watch her daughter get better. No parent should ever have to endure the loss of their child.</p>
+        <p>After three weeks in the ICU, she moved into Tiverton House, UCLA’s hotel for patients and families. We planned to stay three months. She recovered so well that we went home after two.</p>
+        <p>We were never alone. Family and friends flew in to see her, and my Nanu, my mom’s mom, stayed with us for a month to help her recover.</p>
+        <p>We lost Nanu in 2022, but we will always be grateful she got to watch her daughter get better.</p>
         <figure class="print tilt-r center" style="width:230px;margin-top:14px">
           <img src="images/nanu-hollywood-640.webp" alt="Sheuli’s mother, Nanu, raising both arms in celebration in front of the Hollywood sign" style="height:280px;object-position:center 30%" loading="lazy" decoding="async">
           <figcaption><div class="cap">Nanu in Hollywood</div><div class="sub">In loving memory</div></figcaption>
@@ -468,7 +446,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
   <section class="after wrap" aria-label="After the transplant">
     <div class="eyebrow">2017 – 2026 · The years since</div>
     <h3>Getting her life back</h3>
-    <p>As she got stronger, my mom and I explored Los Angeles together, wandering markets and landmarks and Ubering anywhere we could, from the Griffith Observatory to the Dolby Theatre to Chinatown and everywhere in between. She had been handed a second chance, and she wasn’t going to waste a minute of it.</p>
+    <p>As she got stronger, my mom and I explored LA together, from the Griffith Observatory to Chinatown and everywhere in between. She had a second chance, and she wasn’t going to waste a minute of it.</p>
     <figure class="bleed" style="margin-top:8px">
       <img src="images/grove-640.webp" srcset="images/grove-640.webp 640w, images/grove-1200.webp 1200w" sizes="(min-width:560px) 512px, 100vw" alt="Sheuli and her daughter smiling cheek to cheek beside a fountain at The Grove in Los Angeles" style="height:280px" loading="lazy" decoding="async">
       <figcaption>The Grove, Los Angeles, a few weeks after surgery.</figcaption>
@@ -482,7 +460,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     <div class="chapter" style="margin-top:48px">
       <div class="eyebrow">The last ten years</div>
       <h3 class="one-line">Trips, weddings, friends and family</h3>
-      <p>Once we were home, she said yes to everything: the trips she’d put off for years, the big family moments, and all the ordinary, wonderful days in between.</p>
+      <p>Once we were home, she said yes to everything: trips, big family moments and all the ordinary, wonderful days in between.</p>
       <div class="gallery" id="gallery">
         <button type="button" class="tile wide" data-full="images/spain-1200.webp" aria-label="View photo 1 of 30 larger"><img src="images/spain-640.webp" alt="Sheuli and her husband on a seaside lookout above a cove and white town in Spain" loading="lazy" decoding="async"></button>
         <button type="button" class="tile" data-full="images/wedding-hug-1200.webp" aria-label="View photo 2 of 30 larger"><img src="images/wedding-hug-640.webp" alt="Sheuli in a pink and gold sari, hugging her daughter the bride, with her husband on the other side" style="object-position:center 15%" loading="lazy" decoding="async"></button>
@@ -561,11 +539,11 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <h2 id="evening-title">Tonight’s agenda</h2>
       <ol class="ros">
         <li><time>4:00</time><span><span class="t">Mocktail hour</span><span class="s">Mingle in the beautiful bar area</span></span></li>
-        <li><time>4:45</time><span><span class="t">Toasts &amp; speeches</span><span class="s">Words for Sheuli, our guest of honor</span></span></li>
-        <li><time>5:15</time><span><span class="t">Live music</span><span class="s">A performance by [performer]</span></span></li>
+        <li><time>5:15</time><span><span class="t">Opening remarks</span><span class="s">A few words from Sheuli, our guest of honor</span></span></li>
+        <li><time>5:25</time><span><span class="t">Toasts &amp; speeches</span><span class="s">Words for Sheuli from the people who love her</span></span></li>
         <li><time>5:45</time><span><span class="t">Dinner &amp; desserts</span><span class="s">Seasonal PNW flavors &amp; classic sweets</span></span></li>
-        <li><time>6:45</time><span><span class="t">Thank yous</span><span class="s">Closing words before we say goodnight</span></span></li>
       </ol>
+      <p class="ros-music">Live music all evening by John Van Beek and The Excelsior Combo</p>
     </div>
   </section>
 
@@ -592,13 +570,17 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
         <div class="dish"><b>Quinoa &amp; Chickpea Stuffed Squash</b><span class="tag">GF · DF · V</span><p>Tandoori spiced</p></div>
         <div class="dish"><b>Button Mushrooms</b><span class="tag">GF · DF · V</span><p>Chimichurri seasoned</p></div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-sweets" aria-labelledby="tab-sweets" hidden>
-        <div class="dish"><b>Desserts by Luxe Sucre</b><p>Final selections coming soon</p></div>
+      <div class="panel" role="tabpanel" id="panel-sweets" aria-labelledby="tab-sweets" data-note="sweets" hidden>
+        <div class="dish"><b>Chocolate Hazelnut Mini Tarts</b></div>
+        <div class="dish"><b>Festive Christmas Tree Cookies</b></div>
+        <div class="dish"><b>Frosted Sugar Cookies</b></div>
+        <div class="dish"><b>Pumpkin Snickerdoodles</b></div>
+        <div class="dish"><b>Red Velvet &amp; White Chocolate Cookies</b></div>
       </div>
       <div class="panel" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" data-note="drinks" hidden>
         <div class="dish"><b>Second Wind</b><p>Ritual Zero Proof habanero tequila, celery, agave syrup, lime, ginger beer</p></div>
         <div class="dish"><b>Full Bloom</b><p>Ritual Zero Proof gin, hibiscus, rhubarb, lemon, soda</p></div>
-        <div class="dish"><b>[Third mocktail]</b><p>[Ingredients]</p></div>
+        <div class="dish"><b>Sheuli Temple</b><p>Sprite, grenadine, cherry</p></div>
       </div>
       <p class="panel-note" id="panel-note" aria-live="polite">*Unfortunately, chicken is not halal. Please opt for a pescatarian or vegetarian appetizer or entrée.</p>
     </div>
@@ -607,7 +589,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
   <section class="give dark" id="give" aria-labelledby="give-title">
     <div class="wrap">
       <h2 id="give-title">Pass it on</h2>
-      <p class="intro">My mom got a second chance at life because a stranger chose to be an organ donor. You can honor that gift tonight by registering as a donor, giving to Donate Life America, or both.</p>
+      <p class="intro">My mom is here because a stranger chose to be an organ donor. Honor that gift tonight by registering, giving, or both.</p>
       <figure class="print tilt-r center give-photo">
         <img src="images/donate-life-nw-640.webp" alt="Sheuli smiling and holding a Donate Life Northwest sign at an event" loading="lazy" decoding="async">
         <figcaption class="cap">Giving back to Donate Life</figcaption>
@@ -615,47 +597,23 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       <div class="way">
         <div class="eyebrow">Give the gift of life</div>
         <h3>Register as an organ donor</h3>
-        <p>One donor can save up to eight lives. Registering takes about two minutes, and you can do it right here at the table.</p>
+        <p>One donor can save up to eight lives, and it takes about two minutes.</p>
         <a class="btn btn-light" href="https://registerme.org" target="_blank" rel="noopener">Register at RegisterMe.org <span aria-hidden="true">↗</span></a>
-        <div class="tally">
-          <div class="tally-row" aria-live="polite">
-            <span class="tally-n" id="tally-n" hidden>0</span>
-            <span class="tally-t" id="tally-t">Be the first to register tonight.</span>
-          </div>
-          <button type="button" class="btn btn-check" id="registered" aria-pressed="false">I just registered</button>
-        </div>
+        <p class="also-label">Works in any U.S. state. Or sign up through your own:</p>
+        <ul class="also">
+          <li><a href="https://donatelifenw.org" target="_blank" rel="noopener"><span><span class="also-k">Oregon &amp; Washington</span><span class="also-name">Donate Life Northwest</span></span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.organdonor.gov/sign-up" target="_blank" rel="noopener"><span><span class="also-k">Your state&rsquo;s registry or DMV</span><span class="also-name">OrganDonor.gov</span></span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
       <div class="way">
         <div class="eyebrow">Give in her honor</div>
         <h3>Support Donate Life America</h3>
-        <p>Donate Life America works to save lives through organ, eye and tissue donation. A gift in Sheuli’s honor helps another family get a 4 a.m. call like ours.</p>
+        <p>A gift in Sheuli’s honor helps another family get a 4 a.m. call like ours.</p>
         <a class="btn btn-line" id="donate-link" href="https://donatelife.net/how-you-can-help/contribute/" target="_blank" rel="noopener">Give to Donate Life America <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <section class="note" id="note" aria-labelledby="note-title">
-    <div class="wrap">
-      <h2 id="note-title">Write Sheuli a note</h2>
-      <p class="intro">Every note will go into a keepsake book that we’ll give her after tonight.</p>
-      <form id="note-form" novalidate>
-        <label>Your note
-          <textarea name="note" rows="6" maxlength="3000" placeholder="Dear Sheuli," required></textarea>
-        </label>
-        <label>Signed
-          <input name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your name">
-        </label>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="form-msg" id="form-msg" role="alert"></p>
-        <button class="btn btn-dark" type="submit">Add to her book</button>
-      </form>
-      <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
-        <b>Thank you</b>
-        <p>Your note is tucked into her book.</p>
-        <button type="button" id="another">Write another note</button>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
@@ -716,7 +674,8 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
   var note = document.getElementById('panel-note');
   var notes = {
     halal: '*Unfortunately, chicken is not halal. Please opt for a pescatarian or vegetarian appetizer or entrée.',
-    drinks: 'All drinks are non-alcoholic.'
+    drinks: 'All drinks are non-alcoholic.',
+    sweets: 'Desserts by Luxe Sucre.'
   };
   function select(tab, focus) {
     tabs.forEach(function (t) {
@@ -811,14 +770,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
   });
   paintMode();
 
-  // A private id for this phone, so each phone counts once and can't flood the notes
-  var deviceId = null;
-  try { deviceId = localStorage.getItem('lungaversary-device'); } catch (e) {}
-  if (!deviceId) {
-    deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
-    try { localStorage.setItem('lungaversary-device', deviceId); } catch (e) {}
-  }
-
   // Plane window shade: drag it up, or tap to lift and lower
   (function () {
     var shade = document.getElementById('shade'), pane = document.getElementById('pane');
@@ -852,7 +803,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     shade.addEventListener('click', function (e) { if (e.detail === 0) settle(open >= 0.5 ? 0 : 1); });
   })();
 
-  // Little celebrations: petals for new donors, gold flecks for gifts
+  // Little celebration: gold flecks when someone gives to Donate Life
   var fx = (function () {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cv = null, ctx = null, parts = [], running = false, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -864,16 +815,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     }
     function size() { if (!cv) return; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function origin(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
-    function drawPetal(p) {
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(176,141,62,.55)'; ctx.beginPath(); ctx.arc(-p.size * 0.55, 0, p.size * 0.16, 0, Math.PI * 2); ctx.fill();
-    }
-    function drawLeaf(p) {
-      var s = p.size; ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.moveTo(-s, 0); ctx.quadraticCurveTo(0, -s * 0.75, s, 0); ctx.quadraticCurveTo(0, s * 0.75, -s, 0); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-s * 0.8, 0); ctx.lineTo(s * 0.8, 0); ctx.stroke();
-    }
     function drawFleck(p) {
       var s = p.size * (0.6 + 0.4 * Math.sin(p.age * 0.35 + p.phase));
       ctx.fillStyle = p.color;
@@ -894,18 +835,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     function go() { if (!running) { running = true; requestAnimationFrame(tick); } }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     return {
-      petals: function (el) {
-        if (still) return; layer(); var o = origin(el);
-        var greens = ['#4A5C2F', '#6F8A62', '#9DB08F', '#2C6247'];
-        for (var i = 0; i < 46; i++) {
-          var leaf = i % 3 === 0, a = rnd(-Math.PI * 0.95, -Math.PI * 0.05), sp = rnd(5, 11);
-          parts.push({ x: o.x + rnd(-o.w / 3, o.w / 3), y: o.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 0.16, drag: 0.975,
-            rot: rnd(0, 6.3), spin: rnd(-0.08, 0.08), sway: rnd(0.4, 1.2), wobble: rnd(0.05, 0.12), phase: rnd(0, 6.3),
-            size: leaf ? rnd(7, 11) : rnd(6, 9), color: leaf ? greens[i % 4] : (i % 5 === 0 ? '#F6F2E9' : '#FFFFFF'),
-            draw: leaf ? drawLeaf : drawPetal, age: 0, life: Math.round(rnd(110, 170)) });
-        }
-        go();
-      },
       flecks: function (el) {
         if (still) return; layer(); var o = origin(el);
         var golds = ['#D4B46A', '#E2D3A4', '#B08D3E', '#F1E3B5'];
@@ -948,71 +877,6 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
     counters.forEach(function (c) { if (c.getBoundingClientRect().top > innerHeight) c.textContent = '0' + (c.getAttribute('data-suffix') || ''); cio.observe(c); });
   }
 
-  // Live donor counter
-  var tallyN = document.getElementById('tally-n');
-  var tallyT = document.getElementById('tally-t');
-  var regBtn = document.getElementById('registered');
-  var shown = -1, mine = false;
-  try { mine = localStorage.getItem('lungaversary-registered') === '1'; } catch (e) {}
-  function paint(c) {
-    if (typeof c !== 'number') return;
-    if (c === 0) { tallyN.hidden = true; tallyT.textContent = 'Be the first to register tonight.'; }
-    else {
-      tallyN.hidden = false; tallyN.textContent = c.toLocaleString();
-      tallyT.textContent = (c === 1 ? 'guest has' : 'guests have') + ' registered as organ donors tonight' + (mine ? ', including you. Thank you.' : '.');
-      if (shown !== -1 && c !== shown) { tallyN.classList.add('bump'); setTimeout(function () { tallyN.classList.remove('bump'); }, 450); }
-    }
-    shown = c;
-  }
-  function markMine() { regBtn.setAttribute('aria-pressed', 'true'); regBtn.textContent = 'Registered · thank you'; }
-  if (mine) markMine();
-  function loadCount() {
-    fetch('/api/donors', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) paint(d.count); }).catch(function () {});
-  }
-  loadCount();
-  setInterval(function () { if (!document.hidden) loadCount(); }, 30000);
-  regBtn.addEventListener('click', function () {
-    if (mine) return;
-    regBtn.disabled = true;
-    fetch('/api/donors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        mine = true;
-        try { localStorage.setItem('lungaversary-registered', '1'); } catch (e) {}
-        markMine(); paint(d.count); fx.petals(regBtn);
-      })
-      .catch(function () { tallyT.textContent = 'We couldn’t record that just now. Please try again in a moment.'; })
-      .finally(function () { regBtn.disabled = false; });
-  });
-
-  // Notes for her keepsake book
-  var form = document.getElementById('note-form');
-  var msg = document.getElementById('form-msg');
-  var thanks = document.getElementById('thanks');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var data = { note: form.note.value.trim(), name: form.name.value.trim(), website: form.website.value, device: deviceId };
-    if (!data.note) { msg.textContent = 'Please write a few words before adding your note.'; form.note.focus(); return; }
-    msg.textContent = '';
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Adding…';
-    fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) {
-        if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (d) { var e = new Error('slow'); e.text = d.error; throw e; });
-        if (!r.ok) throw new Error(r.status);
-      })
-      .then(function () {
-        form.reset(); form.hidden = true; thanks.hidden = false; thanks.focus();
-      })
-      .catch(function (err) {
-        if (err && err.message === 'slow') { msg.textContent = err.text || 'Please wait a moment before adding another note.'; return; }
-        msg.textContent = 'We couldn’t save your note just now. Please check your connection and try again — your words are still here.';
-      })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Add to her book'; });
-  });
-  document.getElementById('another').addEventListener('click', function () {
-    thanks.hidden = true; form.hidden = false; form.note.focus();
-  });
 })();
 // Stamp pile: a stamp designed for each place, tossed in an overlapping pile; tap one to lift it
 (function () {
