@@ -274,7 +274,7 @@ section[id]{scroll-margin-top:68px}
 .ros .t{display:block;font-size:17px}
 .ros .s{display:block;font-size:13px;color:#C9D2C1;line-height:1.5}
 .ros a{color:var(--gold-light)}
-.ros-music{margin:18px 0 0;text-align:center;font-size:13px;font-style:italic;color:#C9D2C1}
+.ros-music{margin:18px 0 0;text-align:center;white-space:nowrap;font-size:clamp(8.5px,calc((100vw - 48px) / 32.5),13px);font-style:italic;color:#C9D2C1}
 
 /* Menu */
 .table{background:var(--tint);padding:48px 0 44px}
@@ -304,14 +304,12 @@ section[id]{scroll-margin-top:68px}
 .btn-light:hover{background:var(--paper)}
 .btn-line{border:1px solid var(--gold-light);color:var(--linen);background:transparent}
 .btn-line:hover{background:#24432F}
-/* Other places to register: quiet rows under the main button */
-.also-label{margin:22px 0 0;font-size:13px;color:var(--on-dark)}
-.also{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--forest-line)}
-.also a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 2px;border-bottom:1px solid var(--forest-line);color:var(--linen);text-decoration:none}
-.also a:hover .also-name,.also a:focus-visible .also-name{text-decoration:underline;text-underline-offset:3px}
-.also-k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
-.also-name{display:block;margin-top:3px;font-size:15px;font-style:italic}
-.also-arrow{flex:none;color:var(--gold-light)}
+.also-line{margin:16px 0 0;text-align:center;font-size:13px;color:var(--on-dark)}
+.also-line a{white-space:nowrap}
+.also-line a,.give-alt a{color:var(--gold-light);text-underline-offset:3px}
+.give-alt{margin:6px 0 0;padding-top:22px;border-top:1px solid var(--forest-line);text-align:center;font-size:14px;font-style:italic}
+.give-alt a{display:inline-block;padding:10px 4px;text-decoration:none}
+.give-alt a:hover{text-decoration:underline}
 .btn-dark{border:1px solid var(--btn-dark-border);background:var(--forest);color:var(--linen);width:100%}
 .btn-dark:hover{background:#24432F}
 .btn-dark[disabled]{opacity:.6;cursor:wait}
@@ -599,18 +597,9 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
         <h3>Register as an organ donor</h3>
         <p>One donor can save up to eight lives, and it takes about two minutes.</p>
         <a class="btn btn-light" href="https://registerme.org" target="_blank" rel="noopener">Register at RegisterMe.org <span aria-hidden="true">↗</span></a>
-        <p class="also-label">Works in any U.S. state. Or sign up through your own:</p>
-        <ul class="also">
-          <li><a href="https://donatelifenw.org" target="_blank" rel="noopener"><span><span class="also-k">Oregon &amp; Washington</span><span class="also-name">Donate Life Northwest</span></span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.organdonor.gov/sign-up" target="_blank" rel="noopener"><span><span class="also-k">Your state&rsquo;s registry or DMV</span><span class="also-name">OrganDonor.gov</span></span><span class="also-arrow" aria-hidden="true">↗</span></a></li>
-        </ul>
+        <p class="also-line">Or use your state&rsquo;s registry:<br><a href="https://donatelifenw.org" target="_blank" rel="noopener">Oregon &amp; Washington</a> &nbsp;·&nbsp; <a href="https://www.organdonor.gov/sign-up" target="_blank" rel="noopener">all other states</a></p>
       </div>
-      <div class="way">
-        <div class="eyebrow">Give in her honor</div>
-        <h3>Support Donate Life America</h3>
-        <p>A gift in Sheuli’s honor helps another family get a 4 a.m. call like ours.</p>
-        <a class="btn btn-line" id="donate-link" href="https://donatelife.net/how-you-can-help/contribute/" target="_blank" rel="noopener">Give to Donate Life America <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="give-alt"><a id="donate-link" href="https://donatelife.net/how-you-can-help/contribute/" target="_blank" rel="noopener">Or give to Donate Life America in her honor <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
