@@ -175,7 +175,7 @@ section[id]{scroll-margin-top:68px}
 .places .more{margin-top:6px;font-size:13px;color:var(--sub)}
 /* Stamp pile: one stamp per place, tossed in an overlapping pile; tap to lift one */
 .places{overflow-x:clip}
-.pile{position:relative;max-width:420px;margin:14px auto 0}
+.pile{position:relative;max-width:420px;margin:22px auto 0}
 .stamp-item{position:absolute;left:0;top:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transform-origin:50% 50%;filter:drop-shadow(0 1px 1.5px rgba(27,38,30,.3));transition:transform .45s cubic-bezier(.3,.7,.2,1),filter .45s;-webkit-tap-highlight-color:transparent}
 .stamp-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .stamp-item.lifted{filter:drop-shadow(0 12px 16px rgba(27,38,30,.32))}
@@ -1081,7 +1081,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       var x = col * (W - sw) / 2 + (rand() - 0.5) * 26;
       var y = row * gap + (col === 1 ? gap * 0.45 : 0) + (rand() - 0.5) * 16;
       x = Math.max(-4, Math.min(W - sw + 4, x));
-      spots[idx] = { x: r(x), y: r(y + 10), rot: r((rand() - 0.5) * 26) };
+      spots[idx] = { x: r(x), y: r(y + 36), rot: r((rand() - 0.5) * 26) };
       b.style.width = sw + 'px'; b.style.height = sh + 'px';
       b.style.setProperty('--s', (sw / 216).toFixed(4));
       b.style.zIndex = String(Math.round(depth[idx] * 60));
@@ -1089,7 +1089,7 @@ footer .totop{display:inline-flex;align-items:center;min-height:44px;margin-top:
       place(b, idx, false);
     });
     lifted = null;
-    pile.style.height = Math.round(4 * gap + gap * 0.45 + sh + 30) + 'px';
+    pile.style.height = Math.round(4 * gap + gap * 0.45 + sh + 56) + 'px';
     return { sw: sw, sh: sh };
   }
   // fraction of each stamp not covered by stamps above it (sampled on a grid)
